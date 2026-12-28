@@ -6,6 +6,14 @@ export interface ReleaseNote {
 // Håll denna i synk med CHANGELOG.md
 export const releaseNotes: ReleaseNote[] = [
   {
+    date: '2026-12-28',
+    items: [
+      'Resultatlistan visar nu de 3 senaste passen som standard — klicka "Visa äldre pass" för att fälla ut resten.',
+      'Summeringsraden "Totalt" borttagen från ledartavlan.',
+      'Lade till verkliga skjutresultat från 2026-01-15 t.o.m. 2026-12-10 (20 tävlingar).',
+    ],
+  },
+  {
     date: '2026-11-22',
     items: [
       'Ledartavla med podium (Bästa poäng, Bästa snitt, Flest tior) och rankingtabell ersätter det gamla diagrammet i Resultat-vyn.',
