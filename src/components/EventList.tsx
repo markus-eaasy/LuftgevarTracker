@@ -37,6 +37,8 @@ export function EventList({ events, onDeleteEvent, onDeleteResult, onAddResult, 
   const [editingResultId, setEditingResultId] = useState<string | null>(null)
   const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null)
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set(autoOpenImageFor ? [autoOpenImageFor] : []))
+  const [showAll, setShowAll] = useState(false)
+  const VISIBLE_COUNT = 3
 
   if (events.length === 0) {
     return <p className="muted">Inga pass tillagda ännu. Lägg till en träning eller tävling ovan.</p>
@@ -58,6 +60,9 @@ export function EventList({ events, onDeleteEvent, onDeleteResult, onAddResult, 
     }
     return String(result.total_score)
   }
+
+  const visibleEvents = showAll ? events : events.slice(0, VISIBLE_COUNT)
+  const hiddenCount = events.length - VISIBLE_COUNT
 
   return (
     <div className="event-list">
@@ -81,7 +86,7 @@ export function EventList({ events, onDeleteEvent, onDeleteResult, onAddResult, 
         </div>
       )}
 
-      {events.map((event) => {
+      {visibleEvents.map((event) => {
         const isExpanded = expanded.has(event.id)
         const toggle = () => setExpanded((prev) => {
           const next = new Set(prev)
@@ -223,6 +228,26 @@ export function EventList({ events, onDeleteEvent, onDeleteResult, onAddResult, 
         </div>
         )
       })}
+      {!showAll && hiddenCount > 0 && (
+        <button
+          type="button"
+          className="secondary"
+          style={{ width: '100%', marginTop: '0.5rem' }}
+          onClick={() => setShowAll(true)}
+        >
+          Visa {hiddenCount} äldre pass
+        </button>
+      )}
+      {showAll && events.length > VISIBLE_COUNT && (
+        <button
+          type="button"
+          className="secondary"
+          style={{ width: '100%', marginTop: '0.5rem' }}
+          onClick={() => setShowAll(false)}
+        >
+          Dölj äldre pass
+        </button>
+      )}
     </div>
   )
 }

@@ -81,7 +81,7 @@ function App() {
         <>
           <Leaderboard events={events} />
 
-          <div className="section-header-row">
+          <div className="section-header-row" style={{ marginTop: '2.5rem' }}>
             <h2>Resultat</h2>
             <select
               className="nav-dropdown"
