@@ -85,8 +85,6 @@ export function Leaderboard({ events }: Props) {
     return sortAsc ? cmp : -cmp
   })
 
-  const totalAll = allResults.length
-
   if (stats.length === 0) {
     return <p className="muted">Inga resultat registrerade ännu.</p>
   }
@@ -205,12 +203,6 @@ export function Leaderboard({ events }: Props) {
                 <td className="muted">{s.latestDate}</td>
               </tr>
             ))}
-            <tr className="totalt-row">
-              <td colSpan={4}><strong>Totalt</strong></td>
-              <td><strong>{stats.reduce((a, s) => a + s.totalScore, 0)}</strong></td>
-              <td><strong>{totalAll}</strong></td>
-              <td colSpan={2} />
-            </tr>
           </tbody>
         </table>
       </div>
